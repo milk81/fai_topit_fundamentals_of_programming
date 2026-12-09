@@ -8,7 +8,7 @@ class Submission:
     attempt: int
     score: float
     comment: str = ""
-    def __post_init__(self) -> None:
+    def __post_init__(self):
         if not self.student_id.strip() or not self.laboratory_id.strip():
             raise ValueError("Укажи идентификаторы студента и работы")
         if self.attempt <= 0:
@@ -18,7 +18,7 @@ class Submission:
 
 
 class Student:
-    def __init__(self, student_id: str, name: str) -> None:
+    def __init__(self, student_id, name):
         if not self.is_valid_id(student_id) or not name.strip():
             raise ValueError("Укажи идентификатор и имя студента")
         self.student_id = student_id
